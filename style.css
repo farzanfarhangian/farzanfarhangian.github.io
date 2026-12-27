@@ -93,7 +93,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;pa
 
 @media (max-width:800px){
   body{font-size:18px}
-  .title h1{white-space:normal;font-size:min(18.2vw,17vh);line-height:1.02;margin-bottom:26px}
+  .title h1{white-space:normal;font-size:min(17.4vw,17vh);line-height:1.02;margin-bottom:26px}
   .under{font-size:19px}nav{gap:0 22px}
   .intro,article,.about,.collab-grid{grid-template-columns:minmax(0,1fr)}
   #let-me-be-in-the-sky .poster{order:0;justify-self:start}
