@@ -70,7 +70,7 @@ details{margin-top:20px}summary{cursor:pointer;padding:8px 0;width:max-content}d
 .about-text h2{max-width:13em}
 .story{max-width:54ch;margin-top:34px;font-size:clamp(20px,1.6vw,23px)}
 .interests{max-width:62ch}
-.face{align-self:end;width:100%;aspect-ratio:5/6;object-fit:cover;filter:saturate(.8) brightness(.92)}
+.face{align-self:end;width:100%;aspect-ratio:5/6;object-fit:cover;filter:brightness(1.08)}
 
 .collab{padding:clamp(100px,14vw,200px) var(--edge) 90px}
 .collab-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 7vw;margin-top:34px}
