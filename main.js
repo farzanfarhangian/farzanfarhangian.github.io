@@ -32,21 +32,16 @@ document.querySelectorAll('[data-yt]').forEach(a => a.addEventListener('click', 
 }));
 
 /* The wall: light follows the pointer, a click plays the film from that frame */
-const hero = document.querySelector('.hero'), caption = document.querySelector('.caption');
-let x = innerWidth * .62, y = innerHeight * .3, tx = x, ty = y, touched = false, visible = true, last = '';
+const hero = document.querySelector('.hero');
+let x = innerWidth * .62, y = innerHeight * .3, tx = x, ty = y, touched = false, visible = true;
 function cellAt(px, py) {
   const w = hero.clientWidth, h = hero.clientHeight, s = Math.max(w / WALL_W, h / WALL_H);
   const col = Math.floor((px - (w - WALL_W * s) / 2) / (WALL_W * s / COLS));
   const row = Math.floor(py / (WALL_H * s / ROWS.length));
   const r = ROWS[row]; return r && r[1][col] !== undefined ? { film: r[0], t: r[1][col], key: row + ':' + col } : null;
 }
-const clock = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
 function draw() {
   hero.style.setProperty('--x', x + 'px'); hero.style.setProperty('--y', y + 'px');
-  const c = cellAt(x, y); if (!c || c.key === last) return; last = c.key;
-  caption.textContent = FILMS[c.film][0] + (c.film === 'us' ? '' : ', ' + clock(c.t));
-  const half = caption.offsetWidth / 2 + 12;
-  caption.style.left = `clamp(${half}px, var(--x), calc(100% - ${half}px))`;
 }
 function tick(now) {
   if (visible && !document.hidden) {
@@ -73,7 +68,7 @@ hero.addEventListener('click', e => {
   f[1] ? play(f[1], c.t) : document.querySelector(f[2]).scrollIntoView();
 });
 new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(hero);
-addEventListener('resize', () => { last = ''; draw(); });
+addEventListener('resize', () => draw());
 draw(); if (!calm.matches) requestAnimationFrame(tick);
 
 /* The river loop plays only while it is on screen */
