@@ -22,6 +22,7 @@ a:hover{color:var(--kite)}
 .dim{filter:brightness(.27) saturate(.6)}
 .lit{-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 38%,transparent);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 38%,transparent)}
 .hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.86) 78%,#000);pointer-events:none}
+.motion{position:absolute;z-index:4;top:18px;right:var(--edge);background:rgba(0,0,0,.6);color:var(--ink);border:1px solid var(--soft);padding:11px 16px;font-size:16px}.motion:hover{color:var(--kite);border-color:var(--kite)}
 .title{position:absolute;z-index:3;left:var(--edge);right:var(--edge);bottom:26px;pointer-events:none}
 .title a{pointer-events:auto}
 .title h1{font-size:min(12.5vw,32vh);line-height:1.2;white-space:nowrap;margin-left:-.02em}

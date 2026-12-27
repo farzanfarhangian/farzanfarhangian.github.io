@@ -11,7 +11,20 @@ const FILMS = {
   us: ['On the set of Every One of Us', null, '#every-one-of-us']
 };
 const COLS = 12, WALL_W = 2880, WALL_H = 1764;
+
+/* Motion: on by default. Where the device asks for less motion, nothing moves until the visitor presses a button. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let saved = null; try { saved = localStorage.getItem('motion'); } catch {}
+let moving = calm.matches ? saved === 'on' : true;
+const switches = document.querySelectorAll('.motion');
+function setMotion(on) {
+  moving = on; try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch {}
+  showSwitches(); playRiver();
+}
+function showSwitches(force) {
+  switches.forEach(b => { if (force || calm.matches) b.hidden = false; b.textContent = moving && !force ? 'Pause animation' : 'Play animation'; });
+}
+switches.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setMotion(b.textContent === 'Play animation'); }));
 
 /* The player */
 const player = document.querySelector('.player'), frame = player.querySelector('.frame');
@@ -33,7 +46,7 @@ document.querySelectorAll('[data-yt]').forEach(a => a.addEventListener('click', 
 
 /* The wall: light follows the pointer, a click plays the film from that frame */
 const hero = document.querySelector('.hero');
-let x = innerWidth * .62, y = innerHeight * .3, tx = x, ty = y, touched = false, visible = true;
+let x = innerWidth * .62, y = innerHeight * .3, tx = x, ty = y, movedAt = -1e9, visible = true;
 function cellAt(px, py) {
   const w = hero.clientWidth, h = hero.clientHeight, s = Math.max(w / WALL_W, h / WALL_H);
   const col = Math.floor((px - (w - WALL_W * s) / 2) / (WALL_W * s / COLS));
@@ -45,17 +58,18 @@ function draw() {
 }
 function tick(now) {
   if (visible && !document.hidden) {
-    if (!touched) { // until someone moves, the light wanders by itself
+    const idle = now - movedAt > 2500;
+    if (moving && idle) { // the light wanders by itself whenever the pointer rests
       const w = hero.clientWidth, h = hero.clientHeight;
       tx = w * (.5 + .36 * Math.sin(now / 5200)); ty = h * (.3 + .17 * Math.sin(now / 3700));
     }
-    x += (tx - x) * .12; y += (ty - y) * .12; draw();
+    const k = !moving ? 1 : idle ? .03 : .12;
+    x += (tx - x) * k; y += (ty - y) * k; draw();
   }
   requestAnimationFrame(tick);
 }
 function point(e) {
-  const b = hero.getBoundingClientRect(); touched = true; tx = e.clientX - b.left; ty = e.clientY - b.top;
-  if (calm.matches) { x = tx; y = ty; draw(); }
+  const b = hero.getBoundingClientRect(); movedAt = performance.now(); tx = e.clientX - b.left; ty = e.clientY - b.top;
 }
 hero.addEventListener('pointermove', point);
 let tapped = '';
@@ -69,11 +83,17 @@ hero.addEventListener('click', e => {
 });
 new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(hero);
 addEventListener('resize', () => draw());
-draw(); if (!calm.matches) requestAnimationFrame(tick);
+draw(); requestAnimationFrame(tick);
 
 /* The river loop plays only while it is on screen */
 const river = document.querySelector('.loop video');
-new IntersectionObserver(([e]) => { e.isIntersecting && !calm.matches ? river.play().catch(() => {}) : river.pause(); }, { threshold: .15 }).observe(river);
+let riverSeen = false;
+function playRiver() {
+  if (riverSeen && moving) river.play().catch(e => { if (e.name === 'NotAllowedError') showSwitches(true); }); // some browsers wait for a click
+  else river.pause();
+}
+new IntersectionObserver(([e]) => { riverSeen = e.isIntersecting; playRiver(); }, { threshold: .15 }).observe(river);
+showSwitches();
 
 /* The message */
 const form = document.querySelector('form');
