@@ -94,6 +94,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;pa
 .player p{margin:0}
 
 @media (max-width:800px){
+  .loop video{object-position:40% 35%}
   body{font-size:18px}
   .title h1{white-space:normal;font-size:min(20.4vw,18vh);line-height:.95;margin-bottom:26px}
   .under{font-size:19px}nav{gap:0 22px}
