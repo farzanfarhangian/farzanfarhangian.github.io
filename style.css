@@ -44,6 +44,7 @@ nav a{text-decoration:none;padding:9px 0}
 .episodes a img{transition:filter .3s}.episodes a:hover img{filter:brightness(1.18)}
 .episodes b{display:block;font:500 31px/1.15 var(--name);margin-bottom:4px}
 .episodes span{color:var(--soft)}
+.episodes strong{color:var(--kite);font-weight:600;margin-left:10px}
 
 .films{padding-top:clamp(90px,13vw,190px)}
 article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px) 7vw;padding:0 var(--edge);margin-bottom:clamp(100px,14vw,210px);align-items:end;scroll-margin-top:32px}
